@@ -1,0 +1,87 @@
+{
+  "name": "quick-upload",
+  "displayName": "Quick Upload",
+  "description": "Quickly copy a file from an input directory to an output directory via Quick Pick.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:quickUpload.upload"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "quickUpload.upload",
+        "title": "Quick Upload",
+        "category": "Quick Upload"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Upload",
+      "properties": {
+        "quickUpload.inDir": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Input directory. Defaults to workspace folder, or user home if no workspace is open."
+        },
+        "quickUpload.outDir": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "default": null,
+          "description": "Output directory (required). The selected file will be copied here."
+        },
+        "quickUpload.sortBy": {
+          "type": "string",
+          "enum": [
+            "name",
+            "size",
+            "mtime"
+          ],
+          "default": "name",
+          "description": "Sort QuickPick items by name, file size, or modification time."
+        },
+        "quickUpload.sortOrder": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "default": "asc",
+          "description": "Sort order: ascending or descending."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.60.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
