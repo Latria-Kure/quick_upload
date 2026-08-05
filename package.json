@@ -58,6 +58,11 @@
           ],
           "default": "asc",
           "description": "Sort order: ascending or descending."
+        },
+        "quickUpload.showFolders": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to list folders in the Quick Pick. When false, only files are shown and navigation is disabled."
         }
       }
     }

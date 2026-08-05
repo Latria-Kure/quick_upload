@@ -25,6 +25,11 @@ This extension contributes the following settings:
 | `quickUpload.outDir` | `string \| null` | `null` | **Required.** Output directory where the selected file will be copied. |
 | `quickUpload.sortBy` | `string` | `"name"` | Sort QuickPick items by `name`, `size`, or `mtime`. |
 | `quickUpload.sortOrder` | `string` | `"asc"` | Sort order: `asc` or `desc`. |
+| `quickUpload.showFolders` | `boolean` | `true` | Whether to list folders and allow navigation. When `false`, only files are shown. |
+
+## File Filtering
+
+The Quick Pick input box supports typing to filter file names in real time. Only the file name is matched; file size and modification time are ignored during filtering.
 
 ## Usage
 

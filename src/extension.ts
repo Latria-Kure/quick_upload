@@ -35,6 +35,7 @@ async function quickUpload() {
 
     const sortBy = config.get<string>('sortBy') || 'name';
     const sortOrder = config.get<string>('sortOrder') || 'asc';
+    const showFolders = config.get<boolean>('showFolders') ?? true;
 
     try {
         const inStat = await fs.promises.stat(inDir);
@@ -56,14 +57,16 @@ async function quickUpload() {
         return;
     }
 
-    await browseDirectory(inDir, outDir, sortBy, sortOrder);
+    await browseDirectory(inDir, outDir, sortBy, sortOrder, showFolders);
 }
 
-async function browseDirectory(currentDir: string, outDir: string, sortBy: string, sortOrder: string) {
+async function browseDirectory(currentDir: string, outDir: string, sortBy: string, sortOrder: string, showFolders: boolean) {
     return new Promise<void>((resolve) => {
         const quickPick = vscode.window.createQuickPick<FileItem>();
         quickPick.title = `Quick Upload: ${currentDir}`;
-        quickPick.placeholder = 'Select a file to copy, or a folder to navigate';
+        quickPick.placeholder = showFolders
+            ? 'Type to filter file names, select a folder to navigate, or select a file to copy'
+            : 'Type to filter file names and select a file to copy';
         quickPick.matchOnDescription = false;
         quickPick.matchOnDetail = false;
 
@@ -79,7 +82,7 @@ async function browseDirectory(currentDir: string, outDir: string, sortBy: strin
         const loadItems = async () => {
             const items: FileItem[] = [];
             const parentDir = path.dirname(currentDir);
-            if (parentDir !== currentDir) {
+            if (showFolders && parentDir !== currentDir) {
                 items.push({
                     label: '../',
                     description: 'Parent directory',
@@ -112,7 +115,7 @@ async function browseDirectory(currentDir: string, outDir: string, sortBy: strin
                 return sortOrder === 'desc' ? -cmp : cmp;
             });
 
-            const folders = stats.filter(s => s.isDirectory);
+            const folders = showFolders ? stats.filter(s => s.isDirectory) : [];
             const files = stats.filter(s => !s.isDirectory);
 
             for (const folder of folders) {
@@ -149,7 +152,7 @@ async function browseDirectory(currentDir: string, outDir: string, sortBy: strin
             quickPick.hide();
 
             if (item.itemKind === 'parent' || item.itemKind === 'folder') {
-                await browseDirectory(item.fullPath, outDir, sortBy, sortOrder);
+                await browseDirectory(item.fullPath, outDir, sortBy, sortOrder, showFolders);
             } else {
                 await copyFileToOut(item.fullPath, outDir);
             }
